@@ -1,0 +1,98 @@
+.avatar-pose,
+.avatar-ensemble {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.avatar-pose img {
+  position: absolute;
+  width: 100%;
+  height: 92%;
+  bottom: 1%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 2px rgb(41 24 64 / 9%));
+}
+
+/* The guide's hand sits 27% across its 540 × 700 transparent image. */
+.avatar-pose--guide img {
+  top: 13%;
+  left: 17.6%;
+  width: 64.8%;
+  height: 84%;
+}
+
+.avatar-cord {
+  position: absolute;
+  z-index: -1;
+  top: -120vh;
+  left: 35.1%;
+  width: max(4px, 1%);
+  height: calc(120vh + 17%);
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(35deg, #e9c887 0 3px, #745229 3px 6px);
+  box-shadow: 0 0 0 1px #35241860;
+  border-radius: 99px;
+}
+
+.avatar-cord::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 230%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #705587;
+  transform: translate(-50%, -35%);
+}
+
+.avatar-ensemble {
+  transform-origin: 35.1% 0%;
+  transform: rotate(var(--avatar-tilt, 0deg));
+}
+
+.journey-stage .avatar-pose {
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+}
+
+.journey-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint;
+}
+
+.journey-rope {
+  position: absolute;
+  width: 3px;
+  margin-left: -1.5px;
+  transform-origin: 50% 0;
+  background: repeating-linear-gradient(35deg, #e9c887 0 3px, #745229 3px 6px);
+  box-shadow: 0 0 0 1px #35241850;
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+}
+
+.journey-stage .avatar-cord { display: none; }
+
+.journey-stage[data-pose="guide"] .avatar-pose--guide,
+.journey-stage[data-pose="build"] .avatar-pose--build,
+.journey-stage[data-pose="mentor"] .avatar-pose--mentor,
+.journey-stage[data-pose="design"] .avatar-pose--design,
+.journey-stage[data-pose="read"] .avatar-pose--read {
+  opacity: 1;
+}
+
+body[data-journey-active] [data-journey-dock] > .avatar-pose {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-overlay, .motion-control { display: none; }
+  body[data-journey-active] [data-journey-dock] > .avatar-pose { visibility: visible; }
+}

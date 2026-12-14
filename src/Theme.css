@@ -1,0 +1,14 @@
+.theme-toggle{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink);flex-shrink:0}
+.navigation{margin-left:auto}
+:root[data-theme=dark]{color-scheme:dark;--paper:#15121c;--ink:#f5efff;--muted:#bfb5ce;--line:#43394f;--accent:#c1a3ff;--panel:#292132}
+[data-theme=dark] .hero-layout::before{background:#30223f}
+[data-theme=dark] .hero-layout::after{border-color:#6e558b}
+[data-theme=dark] .primary,[data-theme=dark] .hero .primary{background:#c1a3ff;color:#21152f}
+[data-theme=dark] .primary:hover{background:#d7c3ff}
+[data-theme=dark] .project-tabs button[aria-selected=true],[data-theme=dark] .header-inner .navigation nav>a:hover{background:#30243e}
+[data-theme=dark] .selected-project .project-preview,[data-theme=dark] .book-stage{background:#30283a}
+[data-theme=dark] .writing{background:#211a2d}
+[data-theme=dark] .route-illustration::before{background:linear-gradient(145deg,#3c2b52,#211a2d)}
+[data-theme=dark] .hero-byline span,[data-theme=dark] .hero-intro{color:var(--muted)}
+[data-theme=dark] .project-preview--formx{color:#f5efff}
+@media(max-width:760px){.header-inner{gap:8px}.theme-toggle{width:40px;height:40px}}

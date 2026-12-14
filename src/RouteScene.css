@@ -1,0 +1,154 @@
+.case-study .route-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(180px, .75fr);
+  grid-template-areas:
+    "back illustration"
+    "kicker illustration"
+    "title illustration"
+    "intro illustration";
+  align-items: start;
+  column-gap: clamp(25px, 5vw, 85px);
+  padding-bottom: clamp(28px, 4vw, 62px);
+  margin-bottom: clamp(23px, 3.3vw, 48px);
+  border-bottom: 1px solid var(--line);
+}
+
+.route-heading .route-back {
+  grid-area: back;
+  justify-self: start;
+  margin-bottom: clamp(20px, 2.5vw, 42px);
+}
+
+.route-heading .route-kicker {
+  grid-area: kicker;
+  color: var(--accent);
+}
+
+.case-study .route-heading h1 {
+  grid-area: title;
+  font-size: clamp(48px, 6.6vw, 100px);
+  line-height: .98;
+  margin: 12px 0 18px;
+  text-wrap: balance;
+}
+
+.route-heading--read h1 {
+  font-family: var(--editorial);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -.045em;
+}
+
+.case-study .route-heading .route-intro {
+  grid-area: intro;
+  max-width: 53ch;
+  color: var(--muted);
+}
+
+.route-illustration {
+  grid-area: illustration;
+  align-self: end;
+  justify-self: center;
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  place-items: end center;
+  width: min(100%, 330px);
+  height: clamp(205px, 21vw, 300px);
+}
+
+.route-illustration::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 14% 7% 0;
+  background: linear-gradient(145deg, #dfd2f6, #f1ebf7 80%);
+  border-radius: 55% 55% 2px 2px;
+}
+
+.route-illustration img {
+  width: 88%;
+  height: 96%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 5px 4px #39234e1f);
+}
+
+.case-study.detail-page > .detail-sections {
+  max-width: none;
+  margin-block: 0 20px;
+}
+
+.detail-page > .detail-sections > section {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.2fr);
+  padding-block: clamp(21px, 3vw, 44px);
+  column-gap: clamp(18px, 6vw, 90px);
+}
+
+.detail-page > .detail-sections > section:first-child,
+.detail-book .detail-sections > section:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.detail-page > .detail-sections h2 {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+}
+
+.detail-page > .detail-sections :is(p, .text-link) {
+  grid-column: 2;
+}
+
+.detail-page > .detail-sections .text-link {
+  justify-self: start;
+}
+
+.case-study .case-layout.has-preview {
+  align-items: start;
+}
+
+.case-study .case-layout .project-facts div:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.detail-page .detail-book {
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .case-study .route-heading {
+    grid-template-columns: minmax(0, 1fr) clamp(76px, 23vw, 150px);
+    grid-template-areas:
+      "back back"
+      "kicker illustration"
+      "title illustration"
+      "intro intro";
+    column-gap: 12px;
+  }
+  .route-heading .route-back { margin-bottom: 22px; }
+  .case-study .route-heading h1 { font-size: clamp(39px, 9.2vw, 62px); margin: 8px 0 0; }
+  .case-study .route-heading .route-intro { margin-top: 16px; }
+  .route-illustration { align-self: center; height: clamp(98px, 27vw, 164px); }
+  .detail-page > .detail-sections > section { display: block; }
+  .detail-page > .detail-sections .text-link { margin-top: 4px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .route-illustration img { animation: settle-at-desk 440ms ease-out both; }
+  .route-heading--guide .route-illustration img {
+    transform-origin: 55% 8%;
+    animation: swing-into-place 620ms cubic-bezier(.18,.75,.35,1) both;
+  }
+  @keyframes settle-at-desk {
+    from { transform: translateY(6px) rotate(-2deg); }
+    to { transform: none; }
+  }
+  @keyframes swing-into-place {
+    0% { transform: rotate(-8deg); }
+    64% { transform: rotate(2deg); }
+    100% { transform: none; }
+  }
+}
